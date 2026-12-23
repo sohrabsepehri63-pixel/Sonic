@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b18">
+  <title>Emerald Run — مرحلهٔ ۱۶بیتی</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Shows a clear message when the page is opened without its sibling folders.
+    // Registered early so failed CSS/JS requests are caught too.
+    (function () {
+      var pending = "";
+      function show(message) {
+        var box = document.getElementById("fallback");
+        if (!box) { pending = message; return; }
+        if (box.textContent) return;
+        box.textContent = message;
+        box.hidden = false;
+        var cv = document.getElementById("game");
+        if (cv) cv.style.visibility = "hidden";
+      }
+      window.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "LINK") {
+          show("فایل استایل کنار index.html پیدا نشد. پوشهٔ css را کنار index.html نگه دارید یا فایل تک‌فایلی emerald-run.html را باز کنید.");
+        } else if (t && t.tagName === "SCRIPT") {
+          show("یکی از فایل‌های بازی کنار index.html پیدا نشد. پوشهٔ js را کنار index.html نگه دارید یا فایل تک‌فایلی emerald-run.html را باز کنید.");
+        }
+      }, true);
+      document.addEventListener("DOMContentLoaded", function () { if (pending) show(pending); });
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" dir="ltr" aria-label="Emerald Run">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">EMERALD RUN</span>
+        <span class="brand-sub">16-BIT STAGE</span>
+      </div>
+      <div class="chips" aria-hidden="true">
+        <span>STAGE 01</span>
+        <span>320 × 224</span>
+        <span>60 HZ</span>
+      </div>
+    </header>
+
+    <main class="cabinet" id="cabinet">
+      <div class="screen" id="screen">
+        <canvas id="game" width="320" height="224" tabindex="0"
+          aria-label="Emerald Run، یک مرحلهٔ پلتفرمی ۱۶بیتی. برای شروع Enter یا Space را بزنید.">
+          مرورگر شما از Canvas پشتیبانی نمی‌کند.
+        </canvas>
+        <div class="crt" aria-hidden="true"></div>
+        <p class="fallback" id="fallback" hidden></p>
+      </div>
+
+      <div class="base">
+        <div class="keys" aria-label="کلیدهای بازی">
+          <span><kbd>←</kbd><kbd>→</kbd> یا <kbd>A</kbd><kbd>D</kbd> حرکت</span>
+          <span><kbd>Space</kbd> / <kbd>Z</kbd> پرش</span>
+          <span><kbd>↓</kbd> غلت و اسپین‌دش</span>
+          <span><kbd>P</kbd> توقف</span>
+          <span><kbd>M</kbd> صدا</span>
+        </div>
+        <div class="actions">
+          <button type="button" id="btn-sound" aria-pressed="false">صدا: روشن</button>
+          <button type="button" id="btn-full">تمام‌صفحه</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="tips">
+      <span>با <kbd>↓</kbd> در حال دویدن غلت بزن؛ ایستاده <kbd>↓</kbd> + <kbd>Z</kbd> اسپین‌دش را شارژ می‌کند.</span>
+      <span>حلقهٔ وسط مرحله، تله‌ها و چهار گودال را با سرعت رد کن و به تابلوی پایان برس.</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">برای اجرای بازی باید جاوااسکریپت مرورگر فعال باشد.</p>
+  </noscript>
+
+  <script defer src="js/core.js"></script>
+  <script defer src="js/font.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/level.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
